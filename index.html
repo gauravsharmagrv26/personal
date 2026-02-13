@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aparna ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: #fafafa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Instagram Post Card */
+.post {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    border: 1px solid #dbdbdb;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+}
+
+.profile-pic {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(45deg, #feda75, #d62976, #962fbf);
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.username {
+    font-weight: bold;
+}
+
+/* Image area */
+.image-area {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.image-area h2 {
+    font-size: 22px;
+}
+
+/* Buttons */
+.buttons {
+    position: relative;
+    padding: 20px;
+    height: 80px;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff4f81;
+    color: white;
+    left: 20%;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: #333;
+    color: white;
+    right: 20%;
+}
+
+.message {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+    color: #ff4f81;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@media (max-width: 480px) {
+    .image-area h2 {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<!-- Download "Until I Found You Instrumental" MP3 and rename it to music.mp3 -->
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="post">
+    
+    <div class="header">
+        <div class="profile-pic"></div>
+        <div class="username">For Aparna ❤️</div>
+    </div>
+
+    <div class="image-area">
+        <h2 id="question">Aparna, will you be my Valentine? 💕</h2>
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 💔</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+        YAYYY Aparna 🥰💖 <br><br>
+        You just made me(Gaurav) the happiest person alive! <br>
+        I love you❤️
+    </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const question = document.getElementById("question");
+const message = document.getElementById("loveMessage");
+const music = document.getElementById("bgMusic");
+
+/* Some browsers block autoplay — play on first click */
+document.body.addEventListener("click", function() {
+    music.play();
+}, { once: true });
+
+function moveButton() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 60 - 30;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+yesBtn.addEventListener("click", function() {
+    question.style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    message.style.display = "block";
+});
+</script>
+
+</body>
+</html>
